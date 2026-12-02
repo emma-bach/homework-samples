@@ -210,7 +210,7 @@ wir haben also tatsächlich die gefragte Inverse.
 	
 	Erinnerung: Im Begriff "$(n \times m)$-Matrix" steht der erste Term für die Zeilenindizes und der zweite für die Spaltenindizies. Eine $(n \times m)$-Matrix hat also $n$ Zeilen und $m$ Spalten. Verwirrenderweise entspricht eine $(n \times m)$-Matrix also einer linearen Abbildung $K^m \to K^n$, siehe Satz 2.5.4 im Skript.
 	
-	Das Produkt einer $(m \times n)$-Matrix $A$ mit einer $(n \times m)$-Matrix $B$ ist per Definition die Matrix mit Einträgen
+	Das Produkt einer $(m \times n)$-Matrix $A$ mit einer $(n \times m)$-Matrix $B$ ist per Definition die $(m \times m)$-Matrix mit Einträgen
 	\begin{align*}
 		(AB)_{ij} = \sum_{k = 1}^n A_{ik}B_{kj}
 	\end{align*}
@@ -218,10 +218,10 @@ wir haben also tatsächlich die gefragte Inverse.
 	Die Spur einer Produktmatrix ist somit
 	\begin{align*}
 		\tr(AB) 
-		&= \sum_{i = 1}^n (AB)_{ii}\\
-		&= \sum_{i = 1}^n \sum_{k = 1}^n A_{ik}B_{ki}\\
-		&= \sum_{i = 1}^n \sum_{k = 1}^n B_{ki}A_{ik} \qquad \tn{($A_{ik}$ und $B_{ki}$ sind Elemente des Körpers $K$, kommutieren also.)}\\
-		&= \sum_{k = 1}^n \sum_{i = 1}^n B_{ki}A_{ik} \qquad \tn{(Die Summierungsreihenfolge endlicher Summen darf beliebig vertauscht werden)}^1\\
+		&= \sum_{i = 1}^m (AB)_{ii}\\
+		&= \sum_{i = 1}^m \sum_{k = 1}^n A_{ik}B_{ki}\\
+		&= \sum_{i = 1}^m \sum_{k = 1}^n B_{ki}A_{ik} \qquad \tn{($A_{ik}$ und $B_{ki}$ sind Elemente des Körpers $K$, kommutieren also.)}\\
+		&= \sum_{k = 1}^n \sum_{i = 1}^m B_{ki}A_{ik} \qquad \tn{(Die Summierungsreihenfolge endlicher Summen darf beliebig vertauscht werden)}^1\\
 		&= \sum_{k = 1}^n (BA)_{kk}\\
 		&= \tr(BA)
 	\end{align*}
