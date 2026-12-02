@@ -1,0 +1,319 @@
+\documentclass{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{fancyhdr}
+
+\usepackage[yyyymmdd]{datetime}
+\renewcommand{\dateseparator}{-}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{titlesec}
+
+\renewcommand*\contentsname{Inhalt}
+\renewcommand*\proofname{Beweis}
+
+\titleformat{\section}
+{\normalfont\large\bfseries}{\thesection.}{1em}{}
+
+\lhead{Emma Bach}
+\rhead{\today}
+
+\pagestyle{fancy}
+
+\include{../../macros-and-packages-samples.tex}
+
+\begin{document}
+
+
+\title{\Huge\vspace{-1.5cm}\textbf{Lineare Algebra I im WS 26/27\\Musterlösung 05}}
+\author{Emma Bach}
+
+\maketitle
+
+\section*{Übung 5.1}
+\separator
+
+\tit{Gegeben lineare Abbildungen $f : U \to V$ und $g : V \to W$ zeige man, daß der Rang ihrer Verknüpfung $g \circ f$ sowohl beschränkt ist durch den Rang von $f$ and auch durch den Rang von $g$.
+}
+\newpar
+Intuitiv sollte dies klar sein - der Bildraum einer linearen Abbildung kann nicht höherdimensional sein als ihre Wertemenge, also kann die Vor- oder Nachschaltung einer linearen Abbildung an eine andere lineare Abbildung den Rang nicht vergrößeren. Wir wollen diese Intuition in einen formellen Beweis übersetzen.
+\begin{enumerate}
+	\item Sei $\vw \in \im g \circ f$. Dann existiert ein $\vu \in U$ so, dass $\vw = g(f(\vu))$. Aber dann ist $\vw$ auch in $\im g$ enthalten, da $\vw$ das Bild des Vektors $f(\vu) \in V$ ist. Somit gilt $\im g \circ f \subseteq \im g$, also haben wir schonmal
+	\begin{align*}
+		\rg g \circ f = \dim \im g \circ f \leq \dim \im g = \rg g
+	\end{align*}
+	\item Es bleibt zu zeigen, dass auch
+	\begin{align*}
+		\dim \im g \circ f \leq \dim \im f
+	\end{align*}
+	Hier können wir keine direkte Teilmengenrelation der Bilder zeigen, da ja $\im g \circ f$ ein Untervektorraum von $W$ ist, während $\im f$ ein Untervektorraum von $V$ ist. Wir können jedoch eine Teilmengenrelation der Kerne zeigen: Ist $\vu \in \ker f$, so gilt
+	\begin{align*}
+		g(f(\vu)) = g(\vzero) = \vzero,
+	\end{align*}
+	also auch $\vu \in \ker g \circ f$. Somit haben wir $\ker f \subseteq \ker g \circ f$, also $\dim \ker f \leq \dim \ker g \circ f$.
+	
+	Da die Abbildungen $f : U \to V$ und $g \circ f : U \to W$ beide $U$ als Definitionsmenge haben, können wir nun mithilfe der Dimensionsformel 2.2.6 die übrigen Dimensionen direkt miteinander vergleichen:
+	\begin{align*}
+		\dim U &= \dim \im f + \dim \ker f\\
+		\dim U &= \dim \im g \circ f + \dim \ker g \circ f\\
+		\implies \dim \im g \circ f + \underbrace{(\dim \ker g \circ f - \dim \ker f)}_{\geq 0} &= \dim \im f
+	\end{align*}
+	Somit ist $\dim \im f$ mindestens so groß wie $\dim \im g \circ f$, also haben wir
+	\begin{align*}
+		\rg f = \dim \im f \geq \dim \im g \circ f = \rg g \circ f,
+	\end{align*}
+	wie gewünscht.
+\end{enumerate}
+
+\clearpage
+
+\section*{Übung 5.2}
+\separator
+
+\tit{Man bestimme die Inverse der Matrix}
+\begin{align*}
+	\begin{pmatrix}
+		2 & 2 & 3\\
+		4 & 5 & 6\\
+		7 & 8 & 10
+	\end{pmatrix}
+\end{align*}
+Wie in 2.6.14 erklärt, kann man eine Matrix invertieren, indem man die Einheitsmatrix danebenschreibt und dann im Gleichungssystem $(A | I)$ die linke Matrix durch Zeilenoperationen zur Einheitsmatrix umformt - dies funktioniert, da jede Zeilenoperation einer Matrixmultiplikation von rechts entspricht. Der rechte Teil des Gleichungssystem zeigt dann das Produkt der bisherigen Operationen an, und wenn der linke Teil des Gleichungssystems zur Einheitsmatrix wird, wissen wir, dass das Produkt unserer Zeilenoperationen das Inverse der Matrix $A$ gewesen sein muss. Wir rechnen also:
+\begin{align*}
+	&\lr(\begin{array}{ccc|ccc}
+		2 & 2 & 3 & 1 & 0 & 0\\
+		4 & 5 & 6 & 0 & 1 & 0\\
+		7 & 8 & 10 & 0 & 0 & 1
+	\end{array})
+	\begin{array}{l}
+		I\\
+		II\\
+		III
+	\end{array}
+\\
+\rightsquigarrow
+	&\lr(\begin{array}{ccc|ccc}
+		2 & 2 & 3 & 1 & 0 & 0\\
+		0 & -1 & 0 & 2 & -1 & 0\\
+		0 & -2 & 1 & 7 & 0 & -2
+	\end{array})
+	\begin{array}{l}
+		I\\
+		II \gets 2 \cdot I - II\\
+		III \gets 7 \cdot I - 2 \cdot III
+	\end{array}
+\\
+\rightsquigarrow
+&\lr(\begin{array}{ccc|ccc}
+	2 & 2 & 3 & 1 & 0 & 0\\
+	0 & -1 & 0 & 2 & -1 & 0\\
+	0 & 0 & -1 & -3 & -2 & 2
+\end{array})
+\begin{array}{l}
+	I\\
+	II\\
+	III \gets 2 \cdot II - III
+\end{array}
+\\
+\rightsquigarrow
+&\lr(\begin{array}{ccc|ccc}
+	2 & 2 & 3 & 1 & 0 & 0\\
+	0 & 1 & 0 & -2 & 1 & 0\\
+	0 & 0 & 1 & 3 & 2 & -2
+\end{array})
+\begin{array}{l}
+	I\\
+	II \gets -II\\
+	III \gets -III
+\end{array}
+\\
+\rightsquigarrow
+&\lr(\begin{array}{ccc|ccc}
+	2 & 2 & 0 & -8 & -6 & 6\\
+	0 & 1 & 0 & -2 & 1 & 0\\
+	0 & 0 & 1 & 3 & 2 & -2
+\end{array})
+\begin{array}{l}
+	I \gets I -3 \cdot III\\
+	II\\
+	III
+\end{array}
+\\
+\rightsquigarrow
+&\lr(\begin{array}{ccc|ccc}
+	2 & 0 & 0 & -4 & -8 & 6\\
+	0 & 1 & 0 & -2 & 1 & 0\\
+	0 & 0 & 1 & 3 & 2 & -2
+\end{array})
+\begin{array}{l}
+	I \gets I -2 \cdot II\\
+	II\\
+	III
+\end{array}
+\\
+\rightsquigarrow
+&\lr(\begin{array}{ccc|ccc}
+	1 & 0 & 0 & -2 & -4 & 3\\
+	0 & 1 & 0 & -2 & 1 & 0\\
+	0 & 0 & 1 & 3 & 2 & -2
+\end{array})
+\begin{array}{l}
+	I \gets \frac{1}{2}I
+	II\\
+	III
+\end{array}
+\end{align*}
+In einer Klausur würde ich an diesem Punkt immer nachrechnen, dass das Ergebnis tatsächlich stimmt. In diesem Fall gilt
+\begin{align*}
+	\begin{pmatrix}
+		2 & 2 & 3\\
+		4 & 5 & 6\\
+		7 & 8 & 10
+	\end{pmatrix}
+	\cdot 
+	\begin{pmatrix}
+		-2 & -4 & 3\\
+		-2 & 1 & 0\\
+		3 & 2 & -2
+	\end{pmatrix}
+	&=
+	\begin{pmatrix}
+		-4 -4 + 9 & -8 + 2 + 6 & 6 + 0 -6\\
+		-8 -10 + 18 & -16 + 5 + 12 & 12 + 0 -12\\
+		-14 - 16 + 30 & -28 - 8 + 20 & 21 + 0 - 20
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		1 & 0 & 0\\
+		0 & 1 & 0\\
+		0 & 0 & 1
+	\end{pmatrix},
+\end{align*}
+wir haben also tatsächlich die gefragte Inverse.
+
+\clearpage
+
+\section*{Übung 5.3}
+\separator
+\tit{Die \tbf{Spur} oder englisch \tbf{trace} einer quadratischen $(n \times n)$-Matrix ist die Summe ihrer Diagonaleinträge:
+\begin{align*}
+	\tr(A) = \sum_{i = 1}^n A_{ii}
+\end{align*}
+}
+\begin{enumerate}
+	\item \tit{Man zeige: Ist $A$ eine $(m \times n)$-Matrix und $B$ eine $(n \times m)$-Matrix, so gilt
+	\begin{align*}
+		\tr(AB) = \tr(BA)
+	\end{align*}}
+	
+	Erinnerung: Im Begriff "$(n \times m)$-Matrix" steht der erste Term für die Zeilenindizes und der zweite für die Spaltenindizies. Eine $(n \times m)$-Matrix hat also $n$ Zeilen und $m$ Spalten. Verwirrenderweise entspricht eine $(n \times m)$-Matrix also einer linearen Abbildung $K^m \to K^n$, siehe Satz 2.5.4 im Skript.
+	
+	Das Produkt einer $(m \times n)$-Matrix $A$ mit einer $(n \times m)$-Matrix $B$ ist per Definition die Matrix mit Einträgen
+	\begin{align*}
+		(AB)_{ij} = \sum_{k = 1}^n A_{ik}B_{kj}
+	\end{align*}
+	
+	Die Spur einer Produktmatrix ist somit
+	\begin{align*}
+		\tr(AB) 
+		&= \sum_{i = 1}^n (AB)_{ii}\\
+		&= \sum_{i = 1}^n \sum_{k = 1}^n A_{ik}B_{ki}\\
+		&= \sum_{i = 1}^n \sum_{k = 1}^n B_{ki}A_{ik} \qquad \tn{($A_{ik}$ und $B_{ki}$ sind Elemente des Körpers $K$, kommutieren also.)}\\
+		&= \sum_{k = 1}^n \sum_{i = 1}^n B_{ki}A_{ik} \qquad \tn{(Die Summierungsreihenfolge endlicher Summen darf beliebig vertauscht werden)}^1\\
+		&= \sum_{k = 1}^n (BA)_{kk}\\
+		&= \tr(BA)
+	\end{align*}
+	\footnotetext[1]{Für alle, die gerade auch Analysis I hören: Passt auf, bei unendlichen Reihen geht das nicht mehr immer!}
+	
+	Hier ist wichtig, im Kopf zu behalten, dass Namen von Summenvariablen komplett willkürlich sind, es ist also komplett egal, dass die "inneren Indizes" der ersten Spur $i$ sind, aber die der zweiten Spur $k$.
+	\item \tit{Man folgere die Identität
+	\begin{align*}
+		\tr(BAB^{-1}) = \tr(A),
+	\end{align*}
+	wann immer $A$ eine $(n \times n)$-Matrix ist und $B$ eine invertierbare $(n \times n)$-Matrix.}
+
+	Mit dem Ergebnis aus dem ersten Aufgabenteil erhalten wir direkt
+	\begin{align*}
+		\tr(BAB^{-1}) = \tr((BA)B^{-1}) = \tr(B^{-1}(BA)) = \tr((B^{-1}B)A) = \tr(A)
+	\end{align*}
+
+	\ul{Bonusaufgabe:} Aus dieser Aussage folgt, dass alle Darstellungsmatrizen $_\cB[f]_\cB$ einer linearen Abbildung $f : V \to V$ die gleiche Spur haben, egal welche Basis gewählt wird. Wir können unsere Definition somit durch $\tr(f) := \tr([f])$ auf lineare Abbildungen $V \to V$ erweitern. Warum gilt das?
+\end{enumerate}
+
+\clearpage
+
+\section*{Übung 5.4}
+\separator
+
+\tit{Sei $\vu := (1,1,1)^\top \in \bR^3$. Sei $U = \lr{\lambda \vu \mid \lambda \in \bR}$. Wir betrachten die Abbildung $f : \bR^3 \to U$ definiert durch
+\begin{align*}
+	f(\vv) = \frac{\scalar{\vv}{\vu}}{\scalar{\vu}{\vu}}\vu,
+\end{align*}
+wobei $\scalar{\vv}{\vu}$ das aus der Schule bekannte Standardskalarprodukt ist, d.h.
+\begin{align*}
+	\scalar{\vv}{\vw} = v_1w_1 + v_2w_2 + v_3w_3.
+\end{align*}
+}
+
+\begin{enumerate}
+	\item \tit{Zeigen sie, dass $f$ eine lineare Abbildung ist.}
+	
+	Das Standardskalarprodukt ist aufgrund des Distributivgesetzes für beliebige Vektoren in beiden Komponenten linear (man sagt, es ist \tib{bilinear}):
+	\begin{align*}
+		\scalar{\lambda \vv}{\vw} 
+		&= (\lambda v_1)w_1 + (\lambda v_2)w_2 + (\lambda v_2)w_2\\
+		&= \lambda(v_1w_1 + v_2w_2 + v_3w_3)\\
+		&= \lambda \scalar{\lambda \vv}{\vw} 
+	\end{align*}
+	\begin{align*}
+		\scalar{\vv + \vu}{\vw}
+		&= (v_1 + u_1)w_1 + (v_2 + u_2)w_2 + (v_3 + u_3)w_3\\
+		&= (v_1w_1 + v_2w_2 + v_3w_3) + (u_1w_1 + u_2w_2 + u_3w_3)\\
+		&= \scalar{\vv}{\vw} + \scalar{\vu}{\vw}
+	\end{align*}
+	Die Linearität in der zweiten Komponente folgt analog. Für $f$ folgt:
+	\begin{align*}
+		f(\lambda \vv) 
+		&= \frac{\scalar{\lambda \vv}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= \frac{\lambda \scalar{\vv}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= \lambda\lr(\frac{\scalar{\vv}{\vu}}{\scalar{\vu}{\vu}}\vu)\\
+		&= \lambda f(\vv)
+	\end{align*}
+	\begin{align*}
+		f(\vv + \vw) 
+		&= \frac{\scalar{\vv + \vw}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= \frac{\scalar{\vv}{\vu} + \scalar{\vw}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= \frac{\scalar{\vv}{\vu}}{\scalar{\vu}{\vu}}\vu + \frac{\scalar{\vw}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= f(\vv) + f(\vw)
+	\end{align*}
+	Somit ist $f$ linear.
+	
+	\item 
+	\tit{Bestimmen Sie den Kern und das Bild von $f$ und deren Dimensionen. Überprüfen Sie damit den Dimensionssatz\footnote{Gemeint ist die Dimensionsformel 2.2.6.}. (Veranschaulichen Sie sowohl Kern als auch Bild von $f$ zusammen in einer Skizze.) Was ist die geometrische Beziehung zwischen beiden Mengen und damit die geometrische Interpretation von $f$?}
+	
+	Da $\vu \neq \vzero$ ist, gilt $f(\vv) = 0$ genau dann, wenn $\scalar{\vv}{\vu} = 0$ ist, also wenn $\vu$ und $\vv$ zueinander orthogonal sind. $\scalar{\vv}{\vu} = 0$ entspricht dem Gleichungssystem
+	\begin{align*}
+		v_1 + v_2 + v_3 = 0
+	\end{align*}
+	in einer Gleichung und drei Variablen, die Dimension des Lösungsraums ist also $3 - 1 = 2$. Somit ist der Kern von $f$ zweidimensional. Das Bild von $f$ enthält nur die Vielfachen von $\vu$, ist also eindimensional. Die Dimensionsformel ist also erfüllt:
+	\begin{align*}
+		\dim \bR^3 = 3 = 1 + 2 = \dim \im f + \dim \ker f
+	\end{align*}
+	Wie bereits erklärt wurde, besteht $\ker f$ aus den Vektoren, die zu $\vu$ orthogonal sind. Insbesondere sind diese auch zu Vielfachen von $\vu$ orthogonal. Das Bild ist also die Gerade $U$ und der Kern ist eine auf $U$ orthogonal stehende Ursprungsebene, oft geschrieben als $U^\bot$.
+	
+	\item \tit{Zeigen Sie, dass $f(f(\vv)) = f(\vv)$ ist. Was beutet das geometrisch?}
+	
+	Es gilt:
+	\begin{align*}
+		f(f(\vv)) 
+		&= \frac{\scalar{f(\vv)}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= \frac{\scalar{\frac{\scalar{\vv}{\vu}}{\scalar{\vu}{\vu}}\vu}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= \frac{\scalar{\vv}{\vu}}{\scalar{\vu}{\vu}} \cdot \frac{\scalar{\vu}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= \frac{\scalar{\vv}{\vu}}{\scalar{\vu}{\vu}}\vu\\
+		&= f(\vv)
+	\end{align*}
+	Dies bedeutet, dass alle Elemente des Bilds $(\im f) = U$ Fixpunkte sind. Man nennt eine Abbildung mit dieser Eigenschaft eine \tib{Projektion auf $U$}. Da der Kern von $f$ zusätzlich orthogonal zu $U$ ist, nennt man $f$ die \tib{orthogonale Projektion auf $U$}.
+\end{enumerate}
+\end{document}
