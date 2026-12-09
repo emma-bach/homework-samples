@@ -80,11 +80,11 @@ Per Definition 2.8.14 ist die duale Abbildung einer $K$-linearen Abbildung $f : 
 	\phi &\mapsto \phi \circ f
 \end{align*}
 
-Da $V$ und $W$ endlichdimensional sind, existieren Basen $\cA, \cB$. Gemäß Proposition 2.8.17 gilt
+Da $V$ und $W$ endlichdimensional sind, existieren endliche Basen $\cA, \cB$ und somit auch Darstellungsmatrizen von $f$ und $f^\top$. Gemäß Proposition 2.8.17 gilt
 \begin{align*}
 	_{\cA^\top}[f^\top]_{\cB^\top} = (_\cB[f]_\cA)^\top
 \end{align*}
-Da ihre Darstellungsmatrizen gemäß dieser Basen identisch sind, haben $f^\top$ und $f$ den gleichen Rang. Für beliebige lineare Abbildungen $f : V \to W$ gilt allgemein:
+Somit entspricht der Zeilenrang von $_{\cA^\top}[f^\top]_{\cB^\top}$ dem Spaltenrang von $(_\cB[f]_\cA)^\top$. Da Zeilenrang und Spaltenrang jeder Matrix gleich sind, haben $f^\top$ und $f$ also den gleichen Rang. Für beliebige lineare Abbildungen $f : V \to W$ gilt allgemein:
 \begin{enumerate}
 	\item $f$ ist injektiv genau dann, wenn $\rang f = \dim \Bild f = \dim V$, da dann gemäß Dimensionssatz der Kern von $f$ Nulldimensional sein muss.
 	\item $f$ ist surjektiv genau dann, wenn $\rang f = \dim \Bild f = \dim W$, da $\Bild(f)$ ein Untervektorraum von $W$ ist - stimmen also die Dimensionen überein, folgt direkt $\Bild(f) = W$.
@@ -106,39 +106,69 @@ Desweiteren wissen wir, dass für endlichdimensionale Vektorräume $\dim V = \di
 \separator
 
 \tit{Sei $E$ ein reeller affiner Raum. Man zeige: Jede affine Abbildung $\varphi : E \to E$ mit linearem Anteil $(-\id)$ hat genau einen Fixpunkt $p \in E$. Es folgt, daß $\varphi$ die Punktspiegelung $q \mapsto p + [p - q]$ ist.}
+\begin{enumerate}
+	\item \ul{Existenz eines Fixpunktes:} Da $\varphi$ linearen Anteil $\vec{\varphi} = (-\id)$ hat, gilt
+	\begin{align*}
+		[\varphi(p) - \varphi(q)] = \vec{\varphi}([p - q]) = -[p-q]
+	\end{align*}
+	Angenommen, $\varphi(p) = p$ wäre ein Fixpunkt. Dann hätten wir insbesondere $[\varphi(p) - p] = \vzero$.
+	
+	Gemäß 3.1.12 ist dies für beliebige Punkte $p,q \in E$ äquivalent zu:
+	\begin{align*}
+		[\varphi(p) - p] 
+		&= [\varphi(p) - \varphi(q)] + [\varphi(q) - p]\\
+		&= -[p-q] + [\varphi(q) - p]
+	\end{align*}
+	Wir wollen also Punkte $p,q \in E$ so finden, dass $[\varphi(q) - p] = [p-q]$. Eine Möglichkeit, dies zu erfüllen, ist:
+	\begin{align*}
+		[\varphi(q) - p] &= [p-q]\\
+		\Longleftrightarrow [\varphi(q) - q] + [q - p] &= [p-q]\\
+		\Longleftrightarrow [\varphi(q) - q] - [p - q] &= [p-q]\\
+		\Longleftrightarrow [\varphi(q) - q] &= 2[p-q]\\
+		\Longleftrightarrow \frac{1}{2}[\varphi(q) - q] &= [p-q]\\
+		\Longleftrightarrow q + \frac{1}{2}[\varphi(q) - q] &= p
+	\end{align*}
+	Starten wir also mit einem beliebigen Punkt $q$ und setzen
+	\begin{align*}
+		p := q + \frac{1}{2}[\varphi(q) - q],
+	\end{align*}
+	erhalten wir einen Fixpunkt $p$, da $[\varphi(p) - p] = [\varphi(q) - p] - [p-q] = \vzero$.
+	
+	\item \ul{Eindeutigkeit des Fixpunktes:}
+	
+	Sei $r \in E$ ein weiterer Fixpunkt von $\varphi$. Dann gilt
+	
+	\begin{align*}
+		[r - p] 
+		&= [\varphi(r) - \varphi(p)]\\
+		&= \vec \varphi([r - p])\\
+		&= -[r - p],
+	\end{align*}
 
-Da $\varphi$ linearen Anteil $\vec{\varphi} = (-\id)$ hat, gilt
-\begin{align*}
-	[\varphi(p) - \varphi(q)] = \vec{\varphi}([p - q]) = -[p-q]
-\end{align*}
-Für beliebige $p,q \in E$ gilt mit 3.1.12:
-\begin{align*}
-	[\varphi(p) - p] 
-	&= [\varphi(p) - \varphi(q)] + [\varphi(q) - p]\\
-	&= -[p-q] + [\varphi(q) - p]
-\end{align*}
-Wir wollen also $p,q$ so finden, dass $[\varphi(q) - p] = [p-q]$. Eine Möglichkeit, dies zu erfüllen, ist:
-\begin{align*}
-	[\varphi(q) - p] &= [p-q]\\
-	\Longleftrightarrow [\varphi(q) - q] + [q - p] &= [p-q]\\
-	\Longleftrightarrow [\varphi(q) - q] - [p - q] &= [p-q]\\
-	\Longleftrightarrow [\varphi(q) - q] &= 2[p-q]\\
-	\Longleftrightarrow \frac{1}{2}[\varphi(q) - q] &= [p-q]\\
-	\Longleftrightarrow q + \frac{1}{2}[\varphi(q) - q] &= p\\
-\end{align*}
-Starten wir also mit einem beliebigen Vektor $q$ und setzen
-\begin{align*}
-	p := q + \frac{1}{2}[\varphi(q) - q],
-\end{align*}
-erhalten wir einen Fixpunkt $p$, da $[\varphi(p) - p] = [\varphi(q) - p] - [p-q] =0$.
-\newpar
-Es folgt
-\begin{align*}
-	[\varphi(q) - p] = [\varphi(q) - \varphi(p)] = -[q-p] = [p-q]
-\end{align*}
-also $\varphi(q) = p + [p-q]$, wie gewünscht.
-\newpar
-Geometrisch entspricht dies einer Punktspiegelung an $p$, da $$p + [p-q] = p - [q-p]$$ ist, d.h. $q = p + [q-p]$ wird auf den Vektor $p - [q-p]$ abgebildet, somit wird also einfach die Richtung des Verbindungsvektors von $p$ nach $q$ umgekehrt.
+	also $[r - p] = -[r - p] = \vzero$, also $r = p$. Somit gibt es nur einen Fixpunkt.
+		
+	\item \ul{Interpretation als Punktspiegelung:}
+	
+	% https://q.uiver.app/#q=WzAsMyxbMSwyLCJwIl0sWzIsMCwicSA9IHAgKyBbcS1wXSJdLFswLDQsIlxcdmFycGhpKHEpID0gcCArIFtwLXFdIl0sWzAsMSwiW3EtcF0iLDFdLFswLDIsIltwLXFdID0gLVtxLXBdIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV1d
+	\[\begin{tikzcd}
+		&& {q = p + [q-p]} \\
+		\\
+		& p \\
+		\\
+		{\varphi(q) = p + [p-q]}
+		\arrow["{[q-p]}"{description}, from=3-2, to=1-3]
+		\arrow["{[p-q] = -[q-p]}"{description}, dashed, from=3-2, to=5-1]
+	\end{tikzcd}\]
+	
+	Aus $\varphi(p) = p$ folgt
+	\begin{align*}
+		[\varphi(q) - p] = [\varphi(q) - \varphi(p)] = -[q-p] = [p-q]
+	\end{align*}
+	also $\varphi(q) = p + [p-q]$, wie gewünscht.
+	Geometrisch entspricht dies einer Punktspiegelung an $p$, da $q = p + [q-p]$ ist. Somit kehrt $\varphi$ die Richtung des Verbindungsvektors $[q-p]$ von $p$ nach $q$ um und addiert das Ergebnis auf $p$, ist also eine Punktspiegelung.
+\end{enumerate}
+
+
 
 \clearpage
 
