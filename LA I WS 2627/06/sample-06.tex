@@ -1,0 +1,200 @@
+\documentclass{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{fancyhdr}
+
+\usepackage[yyyymmdd]{datetime}
+\renewcommand{\dateseparator}{-}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{titlesec}
+
+\renewcommand*\contentsname{Inhalt}
+\renewcommand*\proofname{Beweis}
+
+\titleformat{\section}
+{\normalfont\large\bfseries}{\thesection.}{1em}{}
+
+\lhead{Emma Bach}
+\rhead{\today}
+
+\pagestyle{fancy}
+
+\include{../../macros-and-packages-samples.tex}
+
+\begin{document}
+
+
+\title{\Huge\vspace{-1.5cm}\textbf{Lineare Algebra I im WS 26/27\\Musterlösung 06}}
+\author{Emma Bach}
+
+\maketitle
+
+\section*{Übung 6.1}
+\separator
+
+\tit{Man zeige: Gegeben ein endlichdimensionaler reeller Vektorraum $V$ und eine lineare Abbildung $f : V \to V$ mit $f \circ f \id_V$ zeige man, daß es eine angeordnete Basis $\cB$ von $V$ gibt mit $_\cB[f]_\cB$ einer Diagonalmatrix mit Einträgen $\pm 1$ auf der Diagonalen. Hinweis: Man betrachte die Vektoren $\vv + f(\vv)$.
+}
+
+Wir kürzen ab zu $\vw := \vv + f(\vv)$ und beobachten:
+\begin{align*}
+	f(\vw) = f(\vv + f(\vv)) = f(\vv) + f(f(\vv)) = f(\vv) + \vv = \vw.
+\end{align*}
+Somit ist jeder Vektor der Form $\vv + f(\vv)$ ein Fixpunktvektor von $f$. Analog gilt mit $\vu = \vv - f(\vv)$:
+\begin{align*}
+	f(\vu) = f(\vv - f(\vv))) = f(\vv) - \vv = -\vu.
+\end{align*}
+Die Mengen
+\begin{align*}
+	U_+ := \lr{v + f(v) \mid v \in V}\\
+	U_- := \lr{v - f(v) \mid v \in V}
+\end{align*}
+sind somit Untervektorräume - Dass $U_+$ ein Untervektorraum ist, wurde in Übung 4.2 gezeigt, und dass $U_-$ ein Untervektorraum ist folgt identisch.
+\newpar
+Jeder Vektor lässt sich als Summe von Elementen aus $U_+$ und $U_-$ schreiben:
+\begin{align*}
+	\vv 
+	&= \vv + \frac{1}{2}f(\vv) - \frac{1}{2}f(\vv)\\
+	&= \frac{1}{2}\lr(\vv + f(\vv)) + \frac{1}{2}\lr(\vv - f(\vv))
+\end{align*}
+Vereinigen wir also eine Basis $\cB_+$ von $U_+$ mit einer Basis $\cB_-$ von $U_-$, erhalten wir ein Erzeugendensystem $\cB = \cB_+ \cup \cB_-$ von $V$.
+\newpar
+Es gilt desweiteren $U_+ \cap U_- = \lr{\vzero}$, denn für jedes $\vu \in U_+ \cap U_-$ gilt 
+\begin{align*}
+	\vu = f(\vu) = -\vu.
+\end{align*}
+Somit lässt sich jedes Element von $V$ eindeutig als Linearkombination von Elementen aus $\cB$ schreiben. Aus der Eindeutigkeit folgt, dass $\cB$ eine Basis von $V$ ist. $f$ bildet nun alle $\vw \in \cB_+$ auf sich selbst ab, also sind die entsprechenden Spalten von $_\cB[f]_\cB$ leer bis auf den Diagonaleintrag $1$, und $f$ bildet alle $\vw \in \cB_-$ auf ihr Inverses $-\vw$ ab, also sind die entsprechenden Spalten von $_\cB[f]_\cB$ leer bis auf den Diagonaleintrag $-1$. Somit hat $_\cB[f]_\cB$ die gewünschte Form.
+
+\clearpage
+
+\section*{Übung 6.2}
+\separator
+
+\tit{Sei $f : V \to W$ eine lineare Abbildung endlichdimensionaler Vektorräume. Man zeige, dass $f$ injektiv ist genau dann, wenn die transponierte Abbildung $f^\top$ surjektiv ist.}
+
+Per Definition 2.8.14 ist die duale Abbildung einer $K$-linearen Abbildung $f : V \to W$ die Abbildung
+\begin{align*}
+	f^\top : W^\top &\to V^\top\\
+	\phi &\mapsto \phi \circ f
+\end{align*}
+
+Da $V$ und $W$ endlichdimensional sind, existieren Basen $\cA, \cB$. Gemäß Proposition 2.8.17 gilt
+\begin{align*}
+	_{\cA^\top}[f^\top]_{\cB^\top} = (_\cB[f]_\cA)^\top
+\end{align*}
+Da ihre Darstellungsmatrizen gemäß dieser Basen identisch sind, haben $f^\top$ und $f$ den gleichen Rang. Für beliebige lineare Abbildungen $f : V \to W$ gilt allgemein:
+\begin{enumerate}
+	\item $f$ ist injektiv genau dann, wenn $\rang f = \dim \Bild f = \dim V$, da dann gemäß Dimensionssatz der Kern von $f$ Nulldimensional sein muss.
+	\item $f$ ist surjektiv genau dann, wenn $\rang f = \dim \Bild f = \dim W$, da $\Bild(f)$ ein Untervektorraum von $W$ ist - stimmen also die Dimensionen überein, folgt direkt $\Bild(f) = W$.
+\end{enumerate}
+Desweiteren wissen wir, dass für endlichdimensionale Vektorräume $\dim V = \dim V^\top$ gilt. Somit gilt:
+\begin{align*}
+	\tn{$f$ ist injektiv}
+	~\Leftrightarrow~
+	\rang(f) = \dim V
+	~\Leftrightarrow~
+	\rang(f^\top) = \dim V^\top
+	~\Leftrightarrow~
+	\tn{$f^\top$ ist surjektiv}
+\end{align*}
+
+\clearpage
+
+\section*{Übung 6.3}
+\separator
+
+\tit{Sei $E$ ein reeller affiner Raum. Man zeige: Jede affine Abbildung $\varphi : E \to E$ mit linearem Anteil $(-\id)$ hat genau einen Fixpunkt $p \in E$. Es folgt, daß $\varphi$ die Punktspiegelung $q \mapsto p + [p - q]$ ist.}
+
+Da $\varphi$ linearen Anteil $\vec{\varphi} = (-\id)$ hat, gilt
+\begin{align*}
+	[\varphi(p) - \varphi(q)] = \vec{\varphi}([p - q]) = -[p-q]
+\end{align*}
+Für beliebige $p,q \in E$ gilt mit 3.1.12:
+\begin{align*}
+	[\varphi(p) - p] 
+	&= [\varphi(p) - \varphi(q)] + [\varphi(q) - p]\\
+	&= -[p-q] + [\varphi(q) - p]
+\end{align*}
+Wir wollen also $p,q$ so finden, dass $[\varphi(q) - p] = [p-q]$. Eine Möglichkeit, dies zu erfüllen, ist:
+\begin{align*}
+	[\varphi(q) - p] &= [p-q]\\
+	\Longleftrightarrow [\varphi(q) - q] + [q - p] &= [p-q]\\
+	\Longleftrightarrow [\varphi(q) - q] - [p - q] &= [p-q]\\
+	\Longleftrightarrow [\varphi(q) - q] &= 2[p-q]\\
+	\Longleftrightarrow \frac{1}{2}[\varphi(q) - q] &= [p-q]\\
+	\Longleftrightarrow q + \frac{1}{2}[\varphi(q) - q] &= p\\
+\end{align*}
+Starten wir also mit einem beliebigen Vektor $q$ und setzen
+\begin{align*}
+	p := q + \frac{1}{2}[\varphi(q) - q],
+\end{align*}
+erhalten wir einen Fixpunkt $p$, da $[\varphi(p) - p] = [\varphi(q) - p] - [p-q] =0$.
+\newpar
+Es folgt
+\begin{align*}
+	[\varphi(q) - p] = [\varphi(q) - \varphi(p)] = -[q-p] = [p-q]
+\end{align*}
+also $\varphi(q) = p + [p-q]$, wie gewünscht.
+\newpar
+Geometrisch entspricht dies einer Punktspiegelung an $p$, da $$p + [p-q] = p - [q-p]$$ ist, d.h. $q = p + [q-p]$ wird auf den Vektor $p - [q-p]$ abgebildet, somit wird also einfach die Richtung des Verbindungsvektors von $p$ nach $q$ umgekehrt.
+
+\clearpage
+
+\section*{Übung 6.4}
+\separator
+
+\tit{
+Sei $f : V \to W$ eine linear Abbildung zwischen endlichdimensionalen Vektorräumen über einem Körper $K$. Betrachten Sie die folgende Aussage:
+\begin{center}
+	\tit{"Für jede linear unabhängige Familie $\vv_1, \hdots, \vv_n$ von Vektoren in $V$ ist auch\\ die Familie $f(v_1), \hdots, f(v_n)$ ihrer Bilder linear unabhängig."}
+\end{center}
+}
+
+\begin{enumerate}
+	\item \tit{Ist die Aussage richtig?}
+	
+	Nein - für jeden Vektorraum $V \neq \lr{0}$ ist die Nullabbildung ein Gegenbeispiel.
+	
+	\item \tit{Finden Sie eine Bedingung an $f$, die äquivalent zur Aussage ist.}
+	
+	Jede Abbildung, für die die Aussage gilt, muss injektiv sein: Jede einelementige Menge $\lr{\vv}$ mit $\vv \in V \setminus \lr{\vzero}$ ist linear unabhängig. Somit muss die Menge $\lr{f(\vv)}$ ebenfalls linear unabhängig sein, also gilt $f(\vv) \neq 0$, also gilt $\ker(f) = 0$, also ist $f$ injektiv.
+	
+	Sei $f$ nun eine Abbildung, für die die Aussage nicht gilt. So existiert eine linear unabhängige Menge $\vv_1, \hdots \vv_n$ mit linear abhängigem Bild, also eine Linearkombination
+	\begin{align*}
+		\alpha_1 f(\vv_1) + \hdots + \alpha_nf(\vv_n) = \vzero.
+	\end{align*}
+	mit $\alpha_i \neq 0$ für mindestens ein $i$.
+	Diese können wir jedoch aufgrund der Linearität von $f$ in $f$ hineinziehen:
+	\begin{align*}
+		f(\alpha_1 \vv_1 + \hdots + \alpha_n \vv_n) = \vzero
+	\end{align*}
+	Da die Menge $\vv_1, \hdots, \vv_n$ linear unabhängig ist, gilt $\alpha_1 \vv_1 + \hdots + \alpha_n \vv_n \neq 0$. Somit besteht der Kern von $f$ nicht nur aus dem Nullvektor, also ist $f$ nicht injektiv.
+	
+	Somit gilt die Aussage genau dann, wenn $f$ injektiv ist.
+	
+	\item \tit{Formulieren Sie die Rückrichtung der Aussage. Gilt diese unter der eben gefundenen Bedingung?}
+	
+	Die Rückrichtung wäre:
+	
+	\begin{center}
+		"Ist $\vv_1, \hdots, \vv_n$ eine Familie von Vektoren, deren Bilder unabhängig sind,\\ 
+		so war auch die Familie bereits linear unabhängig."
+	\end{center}
+
+	Dies folgt auch ohne Injektivität direkt - wir müssen zeigen, dass unsere Familie linear unabhängig ist, also dass in jeder Linearkombination der Form
+	\begin{align*}
+		\alpha_1 \vv_1 + \hdots + \alpha_n \vv_n = \vzero
+	\end{align*}
+	alle Koeffizienten $\alpha_i = 0$ sind. Dies folgt direkt aus der Linearität von $f$ und der linearen Unabhängigkeit der Bilder, es gilt nämlich
+	\begin{align*}
+		\alpha_1 f(\vv_1) + \hdots + \alpha_nf(\vv_n)
+		&=
+		f(\alpha_1 \vv_1 + \hdots + \alpha_n \vv_n)\\ 
+		&= f(\vzero)\\ 
+		&= \vzero.
+	\end{align*}
+	Wäre also ein Koeffizient nicht $0$, so erhielten wir eine nichttriviale Linearkombination des Nullvektors durch die Bildvektoren, was deren linearer Unabhängigkeit widerspricht.
+\end{enumerate}
+\end{document}
