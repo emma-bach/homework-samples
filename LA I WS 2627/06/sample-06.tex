@@ -38,6 +38,14 @@
 \tit{Man zeige: Gegeben ein endlichdimensionaler reeller Vektorraum $V$ und eine lineare Abbildung $f : V \to V$ mit $f \circ f \id_V$ zeige man, daß es eine angeordnete Basis $\cB$ von $V$ gibt mit $_\cB[f]_\cB$ einer Diagonalmatrix mit Einträgen $\pm 1$ auf der Diagonalen. Hinweis: Man betrachte die Vektoren $\vv + f(\vv)$.
 }
 
+Wir werden hier folgendermaßen vorgehen:
+\begin{enumerate}
+	\item Aus der Definition darstellender Matrizen folgt, dass $_\cB[f]_\cB$ genau dann gilt, wenn für alle Basisvektoren $\vb_i \in \cB$ $f(\vb_i) = \pm \vb_i$ gilt.
+	\item Wir definieren zwei Untervektorräume $U_+$ und $U_-$, deren Vektoren diese Bedingung erfüllen.
+	\item Wir zeigen, dass sich jeder Vektor als Summe von Elementen dieser Untervektorräume schreiben lässt.
+	\item Wir zeigen, dass diese Darstellung eindeutig ist, und folgern, dass wir unsere gesuchte Basis $\cB$ erhalten können, indem wir eine Basis von $U_+$ mit einer Basis von $U_-$ vereinigen.
+\end{enumerate}
+
 Wir kürzen ab zu $\vw := \vv + f(\vv)$ und beobachten:
 \begin{align*}
 	f(\vw) = f(\vv + f(\vv)) = f(\vv) + f(f(\vv)) = f(\vv) + \vv = \vw.
@@ -46,12 +54,12 @@ Somit ist jeder Vektor der Form $\vv + f(\vv)$ ein Fixpunktvektor von $f$. Analo
 \begin{align*}
 	f(\vu) = f(\vv - f(\vv))) = f(\vv) - \vv = -\vu.
 \end{align*}
-Die Mengen
+Aus der Linearität von $f$ folgt außerdem, dass die Räume
 \begin{align*}
 	U_+ := \lr{v + f(v) \mid v \in V}\\
 	U_- := \lr{v - f(v) \mid v \in V}
 \end{align*}
-sind somit Untervektorräume - Dass $U_+$ ein Untervektorraum ist, wurde in Übung 4.2 gezeigt, und dass $U_-$ ein Untervektorraum ist folgt identisch.
+Untervektorräume sind.
 \newpar
 Jeder Vektor lässt sich als Summe von Elementen aus $U_+$ und $U_-$ schreiben:
 \begin{align*}
@@ -63,9 +71,12 @@ Vereinigen wir also eine Basis $\cB_+$ von $U_+$ mit einer Basis $\cB_-$ von $U_
 \newpar
 Es gilt desweiteren $U_+ \cap U_- = \lr{\vzero}$, denn für jedes $\vu \in U_+ \cap U_-$ gilt 
 \begin{align*}
-	\vu = f(\vu) = -\vu.
+	\vu = f(\vu) = -\vu,
 \end{align*}
-Somit lässt sich jedes Element von $V$ eindeutig als Linearkombination von Elementen aus $\cB$ schreiben. Aus der Eindeutigkeit folgt, dass $\cB$ eine Basis von $V$ ist. $f$ bildet nun alle $\vw \in \cB_+$ auf sich selbst ab, also sind die entsprechenden Spalten von $_\cB[f]_\cB$ leer bis auf den Diagonaleintrag $1$, und $f$ bildet alle $\vw \in \cB_-$ auf ihr Inverses $-\vw$ ab, also sind die entsprechenden Spalten von $_\cB[f]_\cB$ leer bis auf den Diagonaleintrag $-1$. Somit hat $_\cB[f]_\cB$ die gewünschte Form.
+also $\vu = \vzero$.
+Somit lässt sich jedes Element von $V$ eindeutig als Linearkombination von Elementen aus $\cB$ schreiben. Aus der Eindeutigkeit folgt, dass $\cB$ eine Basis von $V$ ist. 
+\newpar
+$f$ bildet nun alle $\vw \in \cB_+$ auf sich selbst ab, also sind die entsprechenden Spalten von $_\cB[f]_\cB$ leer bis auf den Diagonaleintrag $1$, und $f$ bildet alle $\vw \in \cB_-$ auf ihr Inverses $-\vw$ ab, also sind die entsprechenden Spalten von $_\cB[f]_\cB$ leer bis auf den Diagonaleintrag $-1$. Somit hat $_\cB[f]_\cB$ die gewünschte Form.
 
 \clearpage
 

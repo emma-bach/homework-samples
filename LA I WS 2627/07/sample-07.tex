@@ -1,0 +1,158 @@
+\documentclass{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{fancyhdr}
+
+\usepackage[yyyymmdd]{datetime}
+\renewcommand{\dateseparator}{-}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{titlesec}
+
+\renewcommand*\contentsname{Inhalt}
+\renewcommand*\proofname{Beweis}
+
+\titleformat{\section}
+{\normalfont\large\bfseries}{\thesection.}{1em}{}
+
+\lhead{Emma Bach}
+\rhead{\today}
+
+\pagestyle{fancy}
+
+\include{../../macros-and-packages-samples.tex}
+
+\newcommand{\aff}[1]{\angles{#1}_{\tn{aff}}}\newcommand{\lin}[1]{\angles{#1}_{\tn{lin}}}
+
+\begin{document}
+
+
+\title{\Huge\vspace{-1.5cm}\textbf{Lineare Algebra I im WS 26/27\\Musterlösung 07}}
+\author{Emma Bach}
+
+\maketitle
+
+\section*{Übung 7.1}
+\separator
+\tit{Man zeige: Der von einer nichtleeren endlichen Teilmenge $T$ eines affinen Raum erzeugte Teilraum $\aff{T}$ hat höchstens die Dimension $\abs{T} - 1$.}
+\newpar
+Sei $T = \lr{p_0, \hdots, p_{n-1}}$, also $\abs{T} = n$. Gemäß 3.2.13 gilt
+\begin{align*}
+	\aff{T} = T + \lin{[p_i - p_j] \mid p_i \neq p_j \in T}
+\end{align*}
+Für beliebige $p_i, p_j \in T$ gilt mit den Rechenregeln für Verbindungsvektoren:
+\begin{align*}
+	[p_i - p_j] 
+	&= [p_i - p_0] + [p_0 - p_j]\\
+	&= [p_i - p_0] - [p_j - p_0].
+\end{align*}
+Somit lassen sich alle Verbingsvektoren durch die Verbingdungsvektoren mit $p_0$ darstellen, es gilt also
+\begin{align*}
+	\aff{T} 
+	&= T + \lin{[p_i - p_j] \mid p_i,p_j \in T}\\
+	&= p_0 + \lin{[p_i - p_0] \mid p_i \neq p_0 \in T}
+\end{align*}
+Es gibt $n-1$ Vektoren der Form $[p_i - p_0]$ - genau einen für jedes $i \in \lr{1, \hdots, n-1}$ - also kann der von diesen Vektoren erzeugte Vektorraum höchstens Dimension $n-1$ haben. Da die Dimension eines affinen Raums per Definition genau die Dimension seines Richtungsraumes ist, gilt also
+\begin{align*}
+	\dim \aff{T} = \dim \lin{[p_i - p_0] \mid p_i\in T} \leq n-1 = \abs{T} - 1
+\end{align*}
+
+\section*{Übung 7.2}
+\separator
+\tit{Man zeige: Durch je drei Punkte eines affinen Raums, die nicht auf einer gemeinsamen Gerade liegen, geht genau eine Ebene.}
+\newpar
+Sei $T = \lr{p_0, p_1, p_2}$ die gegebene Menge an Punkten. Aus der vorherigen Aufgabe folgt, dass der durch $T$ erzeugte affine Raum $\aff{T}$ höchstens zweidimensional ist. Da die Punkte nicht auf einer gemeinsamen Gerade liegen, ist $\aff{T}$ auch nicht eindimensional oder nulldimensional.
+\newpar
+Somit gilt $\dim \aff{T} = 2$, also ist $\aff{T}$ eine Ebene durch die drei Punkte. Per Definition 3.2.11 ist $\aff{T}$ der kleinste affine Raum, der $T$ enthält. Ist also $H$ eine weitere Ebene, die $T$ enthält, muss $\aff{T} \subseteq H$ gelten, da die Dimensionen übereinstimmen folgt also $\aff{T} = H$. Somit ist $\aff{T}$ die eindeutige Ebene, die durch die Punkte $p_0, p_1, p_2$ geht.
+
+\clearpage
+
+\section*{Übung 7.3}
+\separator
+\tit{Gegeben ein affiner Raum $E$ und affine Teilräume $F, G \subseteq E$ gilt für deren Richtungsräume
+\begin{align*}
+	\vec F_E + \vec G_E = \vec E \implies F \cap G \neq \emptyset
+\end{align*}
+}
+
+Per Definition 3.2.1 sind affine Teilräume immer nichtleer. Seien also $p_F \in F$ und $p_G \in G$ beliebig. Da $F,G \subseteq E$ gilt auch $p_F,p_G \in E$, also existiert ein Verbindungsvektor $[p_G-p_F] \in \vec E$. 
+\newpar
+Da die Darstellung $\vec F_E + \vec G_E = \vec E$ gilt, existieren Vektoren $\vv_F \in \vec F_E$ und $\vv_G \in \vec G_E$, deren Summe $[p_G-p_F]$ ergibt:
+\begin{align*}
+	[p_G-p_F] := \vv_F + \vv_G
+\end{align*}
+Sei nun $x \in F$ definiert durch $x := p_F + \vv_F$. Es gilt außerdem
+\begin{align*}
+	[x - p_G] 
+	&= [x - p_F] + [p_F - p_G]\\
+	&= \vv_F - [p_G - p_F]\\
+	&= \vv_F - (\vv_F + \vv_G)\\
+	&= -\vv_G
+\end{align*}
+Somit folgt $x = p_G - \vv_G$, also $x \in G$. Somit ist $x \in F \cap G$ der gesuchte Schnittpunkt.
+
+\clearpage
+
+\section*{Übung 7.4}
+\separator
+\tit{Wir betrachten die Menge aller Lösungen $y : \bR \to \bR$ einer gegebenen \tit{homogenen linearen Differentialgleichung mit konstanten Koeffizienten,} d.h. $y$ ist eine Lösung von
+\begin{align*}
+	\sum_{i = 0}^k a_i y^{(i)} = 0,
+\end{align*}
+wobei die Koeffizienten $a_i \in \bR$, fest sind, $a_k = 1$ ist, und $y^{(i)}$ für die $i$-te Ableitung steht, unter der zusätzlichen Konvention $y^{(0)} = y$.
+Die üblichen Regeln für Ableitungen sind hoffentlich bereits bekannt und dürfen benutzt werden. Zum anderen nehmen wir folgenden Satz als bekannt an, den Sie in Analysis II beweisen werden:
+\begin{center}
+	Für gegebene Werte $b_0, \hdots, b_{k-1} \in \bR$ gibt es genau eine Lösung der homogenen Differentialgleichung mit $y^{(i)}(0) = b_i$ für alle $i \in \lr{1, \hdots, k-1}$.
+\end{center}
+}
+
+\begin{enumerate}
+	\item \tit{Beweisen Sie: Die Lösungsmenge $Y$ der Differentialgleichung ist ein Untervektorraum des $\bR$-Vektorraums $\Ens(\bR, \bR)$ der Funktionen $\bR \to \bR$.}
+	
+	Aus der Schule sind folgende Eigenschaften der Ableitung hoffentlich bekannt:
+	\begin{align*}
+		(\alpha f)' = \alpha f', (f + g)' = f' + g'
+	\end{align*}
+	aus diesen folgt, dass die Ableitungsfunktion $d : f \mapsto f'$ linear ist. Die höheren Ableitungen $f \mapsto f^{(i)}$ sind Hintereinanderausführungen von $d$, also ebenfalls linear, und die Abbildung
+	\begin{align*}
+		H : y \mapsto \sum_{i = 0}^k a_i y^{(i)}
+	\end{align*}
+	ist eine Linearkombination linearer Funktionen, also ebenfalls linear. Der Lösungsraum $Y$ ist nun genau der Kern von $H$, also ein Untervektorraum des gesamten Raums $\Ens(\bR, \bR)$. Alternativ kann man natürlich auch einfach manuell nachrechnen, dass die Untervektorraumsaxiome erfüllt sind.
+	\item 
+	\tit{Wir betrachten die Abbildung
+	\begin{align*}
+		L : Y &\to \bR^k\\
+		y &\mapsto (y(0), y'(0), \hdots, y^{(k-1)}(0)).
+	\end{align*}
+	Was bedeutet das obige Wissen der Ableitungsregeln für diese Abbildung? Bedeutet der obige Satz aus der Analysis II etwas für diese Abbildung?
+	}
+
+	Da alle Funktionen $y \mapsto y^{(i)}$ linear sind, ist auch $L$ wieder linear. Der Satz aus Analysis II besagt, dass für gegebene Werte $b_0, \hdots, b_{k-1} \in \bR$ genau eine Lösung $y$ mit $L(y) = (b_0, \hdots, b_{k-1})$ existiert, er sagt uns also, dass $L$ bijektiv ist.
+	\item \tit{Wir betrachten wieder unsere Differentialgleichung und ersetzen auf der rechten Seite die Null durch eine feste Funktion $f : \bR \to \bR$, die nicht konstant null ist. Dann erhalten wir eine inhomogene lineare Differentialgleichung mit konstanten Koeffizienten, deren Lösungsmenge wir mit $Z$ bezeichnen.}
+	
+	\begin{enumerate}
+		\item \tit{Sei $y_s$ eine gegebene Lösung der inhomogenen linearen Differentialgleichung. Stellen Sie $Z$ mittels $Y$ und $y_s$ dar.}
+		
+		Seien $y_t \in Z$ eine weitere Lösung der inhomogenen Differentialgleichung, d.h. $H(y_s) = H(y_t) = f$. Dann folgt durch die Linearität von $H$ direkt
+		\begin{align*}
+			H(y_s - y_t) = H(y_s) - H(y_t) = f - f = 0.
+		\end{align*}
+		Somit ist die Differenz zweier Lösungen aus $Z$ immer eine Lösung aus $Y$. Umgekehrt erhalten wir also jede Lösung in $Z$, indem wir eine Lösung aus $Y$ auf unsere Lösung $y_s$ addieren, d.h.
+		\begin{align*}
+			Z = y_s + Y := \lr{y_s + y \mid y \in Y}
+		\end{align*}
+		\item \tit{Im Gegensatz zu $Y$ ist $Z$ kein Untervektorraum des $\bR$-Vektorraums der reellen Funktionen. Warum nicht? Was ist er stattdessen?}
+		
+		$Z$ ist kein Vektorraum, da $Z$ nicht die Nullfunktion enthält - $Z$ ist auch nicht unter Addition und Skalarmultiplikation abgeschlossen, denn für beliebige $y_s, y_t \in Z$ und $\lambda \neq 1$ gilt
+		\begin{align*}
+			H(y_s + y_t) &= H(y_s) + H(y_t) = 2f \neq f\\
+			H(\lambda y_s) &= \lambda H(y_s) = \lambda f \neq f,
+		\end{align*}
+		wobei in beiden Fällen die Ungleichheit erst aus $f \neq 0$ folgt.
+		
+		Aus der Darstellung $Z = y_s + Y$ aus der vorherigen Teilaufgabe folgt jedoch, dass $Z$ ein affiner Unterraum ist.
+	\end{enumerate}
+\end{enumerate}
+\end{document}
